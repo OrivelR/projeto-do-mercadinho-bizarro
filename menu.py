@@ -1,4 +1,4 @@
-from functions import *
+from produtos import *
 
 produtos = []
 opcao = -1
@@ -7,6 +7,7 @@ while opcao != 5:
     print('\n--Estoque do Atacadão(nome provisorio)--')
     print('1) Lista de produtos')
     print('2) Adicionar produto')
+    print('3) Editar produto')
     print('5) Sair do sistema')
 
     try:
@@ -16,9 +17,11 @@ while opcao != 5:
         continue
 
     if opcao == 1:
-        listarProdutos(produtos)
+        listar_produtos(produtos)
     elif opcao == 2:
-        adicionarProduto(produtos)
+       adicionar_produto(produtos)
+    elif opcao == 3:
+        editar_produtos(produtos)
     elif opcao == 5:
         print('Saindo do sistema...')
         exit()
