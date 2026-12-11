@@ -1,20 +1,30 @@
+from datetime import datetime, date
+
+#se pa agente tem que fazer umas funções a mais pra checar dados invalido e evitar repecões tipo essa de mostrar - bruh games
+def mostrar_produto(produto):
+    """Imprime uma linha com os dados de um produto."""
+    validade = produto['Validade'].strftime('%d/%m/%Y')
+    print(f'{produto["Nome"]} | Quantidade: {produto["Quantidade"]} | '
+          f'Preço: R$ {produto["Preço"]:.2f} | Validade: {validade}')
+
+
 def listar_produtos(produtos):
     if len(produtos) == 0:
         print("\nNenhum produto no estoque!")
     else:
         print("\nProdutos no estoque:")
         ordenados = sorted(produtos, key=lambda p: p['Nome'].lower()) #esse lambda dentro do sorted serve pra pegar so a parte do nome na lista(seria a msm coisa de fazer uma funcao pra isso)
-        for produto in range(len(ordenados)):
-            item = ordenados[produto]
-            print(f'{item['Nome']} | Q.: {item['Quantidade']} | Preço: {item['Preço']}')
+        for produto in ordenados:
+            mostrar_produto(produto)
 
 
 def adicionar_produto(produtos): #funcao meio obvia essa ne
-    novoProduto = input('\nDigite o nome do produto: ')
+    novo_produto = input('\nDigite o nome do produto: ')
     quantidade = input('\nDigite a quantidade: ')
     preço = input('\nDigite o preço: ')
-    produtos.append({'Nome': novoProduto, 'Quantidade': quantidade, 'Preço': preço})
-    print(f'\nProduto cadastrado!')
+    validade = input('\nDigite a validade (dd/mm/aaaa): ')
+    produtos.append({'Nome': novo_produto, 'Quantidade': quantidade, 'Preço': preço, 'Validade': validade,})
+    print('\nProduto cadastrado!')
 
 
 def editar_produtos(produtos):
@@ -38,7 +48,8 @@ def editar_produtos(produtos):
             print('1) Nome')
             print('2) Quantidade')
             print('3) Preço')
-            print('4) Terminar edição')
+            print('4) Validade')
+            print('5) Terminar edição')
             try:
                 opcao = int(input('\nDigite sua opção: '))
             except ValueError:
@@ -57,7 +68,24 @@ def editar_produtos(produtos):
                 if novo_preço != '':
                     produto_encontrado['Preço'] = novo_preço
             elif opcao == 4:
+                        produto['Validade'] = input('\nInsira a nova validade (dd/mm/aaaa): ')
+                        print('Validade alterada!')
+            elif opcao == 5:
                 print('\nTerminando edição...')
-                break
             else:
-                print('\nNumero invalido.')
+                print('\nOpção inválida.')
+
+def produtos_a_vencer_no_mes(produtos):
+    hoje = date.today()
+    do_mes = []
+    for p in produtos:
+        if p['Validade'].month == hoje.month and p['Validade'].year == hoje.year:
+            do_mes.append(p)
+
+    if len(do_mes) == 0:
+        print('\nNenhum produto vence neste mês.')
+        return
+
+    print('\nProdutos que vencem neste mês:')
+    for produto in sorted(do_mes, key=lambda p: p['Validade']):
+        mostrar_produto(produto)
