@@ -56,8 +56,12 @@ def vence_neste_mes(produto):
     return validade.month == hoje.month and validade.year == hoje.year
 
 
-def produtos_a_vencer_no_mes(produtos):
-    do_mes = [produto for produto in produtos if vence_neste_mes(produto)]
+def produtos_a_vencer(produtos):
+    hoje = date.today()
+    do_mes = []
+    for p in produtos:
+        if p['Validade'].month == hoje.month and p['Validade'].year == hoje.year:
+            do_mes.append(p)
 
     if not do_mes:
         print('\nNenhum produto vence neste mês.')
