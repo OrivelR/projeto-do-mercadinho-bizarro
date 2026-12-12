@@ -75,7 +75,7 @@ def editar_produtos(produtos):
             else:
                 print('\nOpção inválida.')
 
-def produtos_a_vencer_no_mes(produtos):
+def produtos_a_vencer(produtos):
     hoje = date.today()
     do_mes = []
     for p in produtos:
