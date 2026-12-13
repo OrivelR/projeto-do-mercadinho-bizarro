@@ -31,7 +31,11 @@ PRA_CIMA = r'''
 
 
 def piscadela(opcoes, ordem, opcao):
-    linhas_acima = len(ordem) + 2 - ordem.index(opcao)  #esse 2 é para linhas de ====
+    # faz a opção escolhida piscar 3 vezes antes de ficar verde.
+    # esses \033[... são códigos do terminal: sobem o cursor (A), limpam a
+    # linha (2K) e descem de novo (B). Foi o jeito que achei de reescrever a
+    # mesma linha sem ter que imprimir o menu inteiro outra vez.
+    linhas_acima = len(ordem) + 2 - ordem.index(opcao)  # o +2 são as linhas de ====
     texto = opcoes[opcao]
 
     def localizar_opcao(linha):
@@ -46,6 +50,7 @@ def piscadela(opcoes, ordem, opcao):
 
 
 def piscadela_erro(texto):
+    # mesma ideia, mas pra mensagem de erro: pisca e fica vermelha no fim
     for _ in range(3):
         print(f'\r{INVERTIDO}{texto}{RESET}', end='', flush=True)
         time.sleep(0.15)

@@ -4,18 +4,20 @@ from visual import NEGRITO, RESET, PRA_CIMA, piscadela_erro, piscadela
 
 
 OPCOES = {
-    1: '[ 1 ] Lista de produto(s)',
-    2: '[ 2 ] Adicionar produto',
+    1: '[ 1 ] Listar produtos',
+    2: '[ 2 ] Cadastrar produto',
     3: '[ 3 ] Editar produto',
     4: '[ 4 ] Remover produto',
-    5: '[ 5 ] Produto(s) a vencer no mês',
-    0: '[ 0 ] Sair do sistema',
+    5: '[ 5 ] Produtos a vencer no mês',
+    0: '[ 0 ] Sair',
 }
 
+# ordem em que as opções aparecem na tela
+# (a função piscadela usa isso pra saber quantas linhas subir)
 ORDEM = [1, 2, 3, 4, 5, 0]
 
 produtos = carregar_produtos()
-opcao = -1
+opcao = -1  # -1 só pra entrar no while
 
 while opcao != 0:
     print(f'--Estoque do {NEGRITO}Mercadinho Bizarro{RESET}--')
@@ -28,7 +30,7 @@ while opcao != 0:
         opcao = int(input('Digite sua opção: '))
     except ValueError:
         print()
-        piscadela_erro('Opção inválida! Digite apenas os números inteiros listados.')
+        piscadela_erro('Digite só o número da opção (ex: 1).')
         print()
         continue
 
@@ -53,5 +55,5 @@ while opcao != 0:
         print(PRA_CIMA)
         cabecalho('Saindo do sistema...', NEGRITO)
     else:
-        piscadela_erro('Opção inválida! Digite apenas os números inteiros listados.')
+        piscadela_erro('Essa opção não existe. Escolha uma do menu.')
     print()

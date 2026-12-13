@@ -3,9 +3,7 @@ from datetime import datetime, date
 from visual import NEGRITO, RESET, VERDE, VERMELHO, piscadela_erro, piscadela
 
 
-def dias_para_vencer(produto):
-    return (produto['Validade'] - date.today()).days
-
+# essas funções de leitura ficam repetindo até o usuário digitar algo válido
 
 def ler_nome(mensagem):
     return input(mensagem).strip()
@@ -25,6 +23,7 @@ def ler_inteiro(mensagem):
 def ler_preco(mensagem):
     while True:
         try:
+            # troca vírgula por ponto pra aceitar 4,50 e 4.50
             preco_digitado = float(input(mensagem).replace(',', '.'))
             if preco_digitado >= 0:
                 return preco_digitado
@@ -42,6 +41,7 @@ def ler_data(mensagem):
 
 
 def cabecalho(texto, cor=''):
+    # 33 é a largura que usei no menu, pra tudo ficar alinhado
     print()
     print(f'{NEGRITO}{cor}{texto.center(33)}{RESET}')
     print('-' * 33)
@@ -49,14 +49,16 @@ def cabecalho(texto, cor=''):
 
 def mostrar_produto(produto, cor=''):
     validade_formatada = produto['Validade'].strftime('%d/%m/%Y')
-    print(f'{cor}{produto["Nome"]} | Quantidade: {produto["Quantidade"]} | '
-          f'Preço: R$ {produto["Preço"]:.2f} | Validade: {validade_formatada}{RESET}')
+    print(f'{cor}{produto["Nome"]} | Quantidade: {produto["Quantidade"]} | Preço: R$ {produto["Preço"]:.2f} | Validade: {validade_formatada}{RESET}')
 
 
 def buscar_produto(produtos, nome_buscado):
+    # compara sem ligar pra maiúscula/minúscula e ignorando espaço sobrando
     nome_buscado = nome_buscado.strip().lower()
-    return next((produto for produto in produtos
-                 if produto['Nome'].lower() == nome_buscado), None)
+    for produto in produtos:
+        if produto['Nome'].lower() == nome_buscado:
+            return produto
+    return None
 
 
 def vence_neste_mes(produto):
@@ -72,13 +74,10 @@ def produtos_a_vencer_no_mes(produtos):
         cabecalho('Nenhum produto vence neste mês.')
         return
 
+    # o enunciado pede ordenado pela validade, então uso a data como chave
     cabecalho('Produtos que vencem neste mês:')
-    for produto in sorted(do_mes, key=dias_para_vencer):
+    for produto in sorted(do_mes, key=lambda p: p['Validade']):
         mostrar_produto(produto)
-
-
-def chave_nome(produto):
-    return produto['Nome'].lower()
 
 
 def listar_produtos(produtos):
@@ -86,11 +85,13 @@ def listar_produtos(produtos):
         cabecalho('Nenhum produto no estoque!')
         return
     cabecalho('Produtos no estoque:')
-    for produto in sorted(produtos, key=chave_nome):
+    # ordena pelo nome (lower pra não separar maiúscula de minúscula)
+    for produto in sorted(produtos, key=lambda p: p['Nome'].lower()):
         mostrar_produto(produto)
 
 
 def escolher_produto(produtos, acao):
+    # mostra a lista e fica perguntando o nome até achar (ou digitar 0 pra voltar)
     while True:
         listar_produtos(produtos)
         nome_buscado = input(f'\nDigite o {NEGRITO}nome do produto{RESET} que deseja {acao} ou [ 0 ] para voltar: ')
@@ -110,6 +111,7 @@ def adicionar_produto(produtos):
         'Preço': ler_preco('\nDigite o preço: '),
         'Validade': ler_data('\nDigite a validade (dd/mm/aaaa): '),
     }
+    # cada produto é um dicionário e o estoque é a lista desses dicionários
     produtos.append(novo_produto)
     cabecalho('Produto cadastrado!')
     mostrar_produto(novo_produto, VERDE)
@@ -135,16 +137,10 @@ def editar_produtos(produtos):
     if produto_encontrado is None:
         return
 
-    campos_editaveis = {
-        1: ('Nome', ler_nome, '\nInsira o novo nome: '),
-        2: ('Quantidade', ler_inteiro, '\nInsira a nova quantidade: '),
-        3: ('Preço', ler_preco, '\nInsira o novo preço: '),
-        4: ('Validade', ler_data, '\nInsira a nova validade (dd/mm/aaaa): '),
-    }
-
     opcao_escolhida = -1
     while opcao_escolhida != 0:
-        print(f'\n{NEGRITO}{f"--Editando {produto_encontrado["Nome"]}--".center(33)}{RESET}')
+        titulo = f'--Editando {produto_encontrado["Nome"]}--'
+        print(f'\n{NEGRITO}{titulo.center(33)}{RESET}')
         print('=' * 33)
         for numero in ORDEM_EDICAO:
             print(OPCOES_EDICAO[numero])
@@ -154,22 +150,35 @@ def editar_produtos(produtos):
             opcao_escolhida = int(input('Digite sua opção: '))
         except ValueError:
             print()
-            piscadela_erro('Opção inválida! Digite apenas os números inteiros listados.')
+            piscadela_erro('Precisa ser um número inteiro.')
             continue
 
         if opcao_escolhida in OPCOES_EDICAO:
             piscadela(OPCOES_EDICAO, ORDEM_EDICAO, opcao_escolhida)
 
-        if opcao_escolhida in campos_editaveis:
-            nome_do_campo, funcao_de_leitura, mensagem = campos_editaveis[opcao_escolhida]
-            novo_valor = funcao_de_leitura(mensagem)
-            if novo_valor != '':
-                produto_encontrado[nome_do_campo] = novo_valor
-                print(f'\n{nome_do_campo} alterado!')
+        # cada opção pede o valor de um campo e atualiza o produto
+        if opcao_escolhida == 1:
+            novo_nome = ler_nome('\nInsira o novo nome: ')
+            # se só apertar Enter, mantém o nome que já estava
+            if novo_nome != '':
+                produto_encontrado['Nome'] = novo_nome
+                print('\nNome alterado!')
                 mostrar_produto(produto_encontrado, VERDE)
+        elif opcao_escolhida == 2:
+            produto_encontrado['Quantidade'] = ler_inteiro('\nInsira a nova quantidade: ')
+            print('\nQuantidade alterada!')
+            mostrar_produto(produto_encontrado, VERDE)
+        elif opcao_escolhida == 3:
+            produto_encontrado['Preço'] = ler_preco('\nInsira o novo preço: ')
+            print('\nPreço alterado!')
+            mostrar_produto(produto_encontrado, VERDE)
+        elif opcao_escolhida == 4:
+            produto_encontrado['Validade'] = ler_data('\nInsira a nova validade (dd/mm/aaaa): ')
+            print('\nValidade alterada!')
+            mostrar_produto(produto_encontrado, VERDE)
         elif opcao_escolhida != 0:
             print()
-            piscadela_erro('Opção inválida! Digite apenas os números inteiros listados.')
+            piscadela_erro('Essa opção não existe.')
 
     print('\nTerminando edição...')
 
