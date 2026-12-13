@@ -1,8 +1,9 @@
 import os
 import time
 
+#precisa disso pra ativar as cores no terminal do windows
 if os.name == 'nt':
-    os.system('')  #precisa disso pra ativar as cores no terminal do windows
+    os.system('')
 
 NEGRITO = '\033[1m'
 INVERTIDO = '\033[7m'

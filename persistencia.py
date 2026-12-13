@@ -1,6 +1,5 @@
 from datetime import date
 
-# o estoque fica salvo nesse arquivo de texto, um produto por linha
 ARQUIVO_ESTOQUE = 'estoque.txt'
 
 
@@ -13,16 +12,20 @@ def carregar_produtos():
                 # pula linha vazia
                 if linha == '':
                     continue
-                # cada linha vem no formato: nome;quantidade;preco;validade
-                nome, quantidade, preco, validade = linha.split(';')
-                produtos.append({
-                    'Nome': nome,
-                    'Quantidade': int(quantidade),
-                    'Preço': float(preco),
-                    'Validade': date.fromisoformat(validade),
-                })
+                try:
+                    # cada linha vem no formato: nome;quantidade;preco;validade
+                    nome, quantidade, preco, validade = linha.split(';')
+                    produtos.append({
+                        'Nome': nome,
+                        'Quantidade': int(quantidade),
+                        'Preço': float(preco),
+                        'Validade': date.fromisoformat(validade),
+                    })
+                except ValueError:
+                    # linha corrompida é ignorada e continua
+                    continue
     except FileNotFoundError:
-        # na primeira vez que roda o arquivo ainda não existe, só é criado dps que adiciona um produto e é salvo
+        # na primeira vez que roda o arquivo ainda nao existe, so é criado dps que adiciona um produto e é salvo
         pass
     return produtos
 

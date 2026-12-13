@@ -1,10 +1,9 @@
-from datetime import datetime, date #noqa
+from datetime import date, datetime
 
-from visual import NEGRITO, RESET, VERDE, VERMELHO, piscadela_erro, piscadela
+from visual import NEGRITO, RESET, VERDE, VERMELHO, piscadela, piscadela_erro
 
 
-# essas funções de leitura ficam repetindo até o usuário digitar algo válido
-
+# essas funções de leitura ficam repetindo até digitar algo válido
 def ler_nome(mensagem):
     return input(mensagem).strip()
 
@@ -17,7 +16,7 @@ def ler_inteiro(mensagem):
                 return valor_digitado
         except ValueError:
             pass
-        print('\nInválido! Digite um número inteiro não negativo.')
+        print(f'\nInválido! Digite um número {NEGRITO}inteiro não negativo{RESET}.')
 
 
 def ler_preco(mensagem):
@@ -29,7 +28,7 @@ def ler_preco(mensagem):
                 return preco_digitado
         except ValueError:
             pass
-        print('\nInválido! Digite um preço válido (ex: 4,50).')
+        print(f'\nInválido! Digite um {NEGRITO}preço válido{RESET} (ex: {NEGRITO}4,50{RESET}).')
 
 
 def ler_data(mensagem):
@@ -37,11 +36,11 @@ def ler_data(mensagem):
         try:
             return datetime.strptime(input(mensagem), '%d/%m/%Y').date()
         except ValueError:
-            print('\nInválido! Use o formato dd/mm/aaaa.')
+            print(f'\nInválido! Use o formato {NEGRITO}dd/mm/aaaa{RESET}.')
 
 
 def cabecalho(texto, cor=''):
-    # 33 é a largura que do menu, pra tudo ficar alinhadinho
+    # 33 é a largura do menu pra tudo ficar alinhadinho
     print()
     print(f'{NEGRITO}{cor}{texto.center(33)}{RESET}')
     print('-' * 33)
@@ -73,7 +72,7 @@ def produtos_a_vencer_no_mes(produtos):
         cabecalho('Nenhum produto vence neste mês.')
         return
 
-    # a data como chave, pra ordenar por validade
+    # a data como chave pra ordenar por validade
     cabecalho('Produtos que vencem neste mês:')
     for produto in sorted(do_mes, key=lambda p: p['Validade']):
         mostrar_produto(produto)
@@ -104,13 +103,18 @@ def escolher_produto(produtos, acao):
 
 
 def adicionar_produto(produtos):
+    nome = ler_nome('\nDigite o nome do produto: ')
+    while nome == '' or ';' in nome:
+        print(f'\n{NEGRITO}Nome inválido!{RESET} Não pode ficar vazio e nem ter "{NEGRITO};{RESET}".')
+        nome = ler_nome('\nDigite o nome do produto: ')
+
     novo_produto = {
-        'Nome': ler_nome('\nDigite o nome do produto: '),
+        'Nome': nome,
         'Quantidade': ler_inteiro('\nDigite a quantidade: '),
         'Preço': ler_preco('\nDigite o preço: '),
         'Validade': ler_data('\nDigite a validade (dd/mm/aaaa): '),
     }
-    # cada produto é um dicionário e o estoque é a lista desses dicionários
+    # cada produto é um dicionário e o estoque é a lista
     produtos.append(novo_produto)
     cabecalho('Produto cadastrado!')
     mostrar_produto(novo_produto, VERDE)
@@ -158,7 +162,10 @@ def editar_produtos(produtos):
         # cada opção pede o valor de um campo e atualiza o produto
         if opcao_escolhida == 1:
             novo_nome = ler_nome('\nInsira o novo nome: ')
-            # se só apertar Enter, mantém o nome que já tava
+            while ';' in novo_nome:
+                piscadela_erro('\nO nome não pode conter ";".')
+                novo_nome = ler_nome('\nInsira o novo nome: ')
+            # se só apertar enter, mantém o nome que já tava
             if novo_nome != '':
                 produto_encontrado['Nome'] = novo_nome
                 print('\nNome alterado!')

@@ -1,7 +1,6 @@
-from persistencia import carregar_produtos, salvar_produtos #noqa
+from persistencia import carregar_produtos, salvar_produtos
 from produtos import *
-from visual import NEGRITO, RESET, PRA_CIMA, piscadela_erro, piscadela
-
+from visual import NEGRITO, PRA_CIMA, RESET, piscadela, piscadela_erro
 
 OPCOES = {
     1: '[ 1 ] Listar produtos',
