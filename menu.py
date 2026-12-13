@@ -1,4 +1,4 @@
-from persistencia import carregar_produtos, salvar_produtos
+from persistencia import carregar_produtos, salvar_produtos #noqa
 from produtos import *
 from visual import NEGRITO, RESET, PRA_CIMA, piscadela_erro, piscadela
 

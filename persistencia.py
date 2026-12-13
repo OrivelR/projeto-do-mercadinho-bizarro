@@ -29,7 +29,7 @@ def carregar_produtos():
 
 def salvar_produtos(produtos):
     with open(ARQUIVO_ESTOQUE, 'w', encoding='utf-8') as arquivo_estoque:
-        for produto in produtos:
+        for produto in produtos: #noqa
             # a validade vai como aaaa-mm-dd para dar para ler e volta com date.fromisoformat
             arquivo_estoque.write(
                 f'{produto["Nome"]};{produto["Quantidade"]};{produto["Preço"]};{produto["Validade"].isoformat()}\n'

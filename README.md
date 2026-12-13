@@ -32,3 +32,5 @@ primeira vez. Se quiser começar do zero, é só apagar esse arquivo.
 - Ângelo
 - Cuan
 - João
+
+![Mercadinho Bizarro](mercadinho_bizarro.jpeg)

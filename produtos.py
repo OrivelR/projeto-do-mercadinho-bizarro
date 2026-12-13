@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import datetime, date #noqa
 
 from visual import NEGRITO, RESET, VERDE, VERMELHO, piscadela_erro, piscadela
 
