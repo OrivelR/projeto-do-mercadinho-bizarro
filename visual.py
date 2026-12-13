@@ -2,7 +2,7 @@ import os
 import time
 
 if os.name == 'nt':
-    os.system('')  #precisa disso pra ativar as cores no terminal do windows parece
+    os.system('')  #precisa disso pra ativar as cores no terminal do windows
 
 NEGRITO = '\033[1m'
 INVERTIDO = '\033[7m'
@@ -36,8 +36,8 @@ def piscadela(opcoes, ordem, opcao):
     texto = opcoes[opcao]
 
     def localizar_opcao(linha):
-        # esses \033[... são códigos do terminal: sobem o cursor (A), limpam a linha (2K) e descem de novo (B)
-        # foi o jeito que achei de reescrever a mesma linha sem ter que imprimir o menu inteiro outra vez
+        # esses \033[... são códigos do terminal, (A) sobe o cursor , (2K) limpa a linha e (B) desce de novo
+        # foi o jeito que achei de reescrever a mesma linha sem ter que imprimir o menu inteiro
         print(f'\033[{linhas_acima}A\r\033[2K{linha}\033[{linhas_acima}B\r', end='', flush=True)
 
     for _ in range(3):
