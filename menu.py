@@ -1,19 +1,39 @@
+from persistencia import carregar_produtos, salvar_produtos
 from produtos import *
-from persistencia import *
+from visual import NEGRITO, RESET, PRA_CIMA, piscadela_erro, piscadela
+
+
+OPCOES = {
+    1: '[ 1 ] Lista de produto(s)',
+    2: '[ 2 ] Adicionar produto',
+    3: '[ 3 ] Editar produto',
+    4: '[ 4 ] Remover produto',
+    5: '[ 5 ] Produto(s) a vencer no mês',
+    0: '[ 0 ] Sair do sistema',
+}
+
+ORDEM = [1, 2, 3, 4, 5, 0]
 
 produtos = carregar_produtos()
 opcao = -1
 
-while opcao != 6:
-    print('\n--Estoque do Atacadão(nome provisorio)--')
-    print('1) Lista de produtos')
-    print('2) Adicionar produto')
-    print('3) Editar produto')
-    print('4) Remover produto')
-    print('5) Produtos que vencem este mês')
-    print('6) Sair do sistema')
+while opcao != 0:
+    print(f'--Estoque do {NEGRITO}Mercadinho Bizarro{RESET}--')
+    print('=' * 33)
+    for numero in ORDEM:
+        print(OPCOES[numero])
+    print('=' * 33)
 
-    opcao = ler_inteiro('\nEscolha uma opção: ')
+    try:
+        opcao = int(input('Digite sua opção: '))
+    except ValueError:
+        print()
+        piscadela_erro('Opção inválida! Digite apenas os números inteiros listados.')
+        print()
+        continue
+
+    if opcao in OPCOES:
+        piscadela(OPCOES, ORDEM, opcao)
 
     if opcao == 1:
         listar_produtos(produtos)
@@ -28,8 +48,10 @@ while opcao != 6:
         salvar_produtos(produtos)
     elif opcao == 5:
         produtos_a_vencer_no_mes(produtos)
-    elif opcao == 6:
-        print('Saindo do sistema...')
-        exit()
+    elif opcao == 0:
+        salvar_produtos(produtos)
+        print(PRA_CIMA)
+        cabecalho('Saindo do sistema...', NEGRITO)
     else:
-        print('Opção inválida! Tente novamente.')
+        piscadela_erro('Opção inválida! Digite apenas os números inteiros listados.')
+    print()
