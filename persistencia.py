@@ -10,7 +10,7 @@ def carregar_produtos():
         with open(ARQUIVO_ESTOQUE, 'r', encoding='utf-8') as arquivo_estoque:
             for linha in arquivo_estoque:
                 linha = linha.strip()
-                # pula linha vazia (a última linha do arquivo costuma vir em branco)
+                # pula linha vazia
                 if linha == '':
                     continue
                 # cada linha vem no formato: nome;quantidade;preco;validade
@@ -22,8 +22,7 @@ def carregar_produtos():
                     'Validade': date.fromisoformat(validade),
                 })
     except FileNotFoundError:
-        # na primeira vez que roda o arquivo ainda não existe,
-        # então o estoque começa vazio mesmo
+        # na primeira vez que roda o arquivo ainda não existe, só é criado dps que adiciona um produto e é salvo
         pass
     return produtos
 
@@ -31,8 +30,7 @@ def carregar_produtos():
 def salvar_produtos(produtos):
     with open(ARQUIVO_ESTOQUE, 'w', encoding='utf-8') as arquivo_estoque:
         for produto in produtos:
-            # a validade vai como AAAA-MM-DD (isoformat) pra dar pra ler
-            # de volta com date.fromisoformat sem confundir com o dd/mm/aaaa da tela
+            # a validade vai como aaaa-mm-dd para dar para ler e volta com date.fromisoformat
             arquivo_estoque.write(
                 f'{produto["Nome"]};{produto["Quantidade"]};{produto["Preço"]};{produto["Validade"].isoformat()}\n'
             )

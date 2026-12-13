@@ -23,7 +23,7 @@ def ler_inteiro(mensagem):
 def ler_preco(mensagem):
     while True:
         try:
-            # troca vírgula por ponto pra aceitar 4,50 e 4.50
+            # troca vírgula por ponto pra aceitar
             preco_digitado = float(input(mensagem).replace(',', '.'))
             if preco_digitado >= 0:
                 return preco_digitado
@@ -41,7 +41,7 @@ def ler_data(mensagem):
 
 
 def cabecalho(texto, cor=''):
-    # 33 é a largura que usei no menu, pra tudo ficar alinhado
+    # 33 é a largura que do menu, pra tudo ficar alinhadinho
     print()
     print(f'{NEGRITO}{cor}{texto.center(33)}{RESET}')
     print('-' * 33)
@@ -53,7 +53,6 @@ def mostrar_produto(produto, cor=''):
 
 
 def buscar_produto(produtos, nome_buscado):
-    # compara sem ligar pra maiúscula/minúscula e ignorando espaço sobrando
     nome_buscado = nome_buscado.strip().lower()
     for produto in produtos:
         if produto['Nome'].lower() == nome_buscado:
@@ -74,7 +73,7 @@ def produtos_a_vencer_no_mes(produtos):
         cabecalho('Nenhum produto vence neste mês.')
         return
 
-    # o enunciado pede ordenado pela validade, então uso a data como chave
+    # a data como chave, pra ordenar por validade
     cabecalho('Produtos que vencem neste mês:')
     for produto in sorted(do_mes, key=lambda p: p['Validade']):
         mostrar_produto(produto)
@@ -85,13 +84,13 @@ def listar_produtos(produtos):
         cabecalho('Nenhum produto no estoque!')
         return
     cabecalho('Produtos no estoque:')
-    # ordena pelo nome (lower pra não separar maiúscula de minúscula)
+    # ordena pelo nome
     for produto in sorted(produtos, key=lambda p: p['Nome'].lower()):
         mostrar_produto(produto)
 
 
 def escolher_produto(produtos, acao):
-    # mostra a lista e fica perguntando o nome até achar (ou digitar 0 pra voltar)
+    # mostra a lista e fica perguntando o nome até achar ou 0 pra voltar
     while True:
         listar_produtos(produtos)
         nome_buscado = input(f'\nDigite o {NEGRITO}nome do produto{RESET} que deseja {acao} ou [ 0 ] para voltar: ')
@@ -159,7 +158,7 @@ def editar_produtos(produtos):
         # cada opção pede o valor de um campo e atualiza o produto
         if opcao_escolhida == 1:
             novo_nome = ler_nome('\nInsira o novo nome: ')
-            # se só apertar Enter, mantém o nome que já estava
+            # se só apertar Enter, mantém o nome que já tava
             if novo_nome != '':
                 produto_encontrado['Nome'] = novo_nome
                 print('\nNome alterado!')

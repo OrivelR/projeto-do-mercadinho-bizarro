@@ -11,9 +11,7 @@ OPCOES = {
     5: '[ 5 ] Produtos a vencer no mês',
     0: '[ 0 ] Sair',
 }
-
-# ordem em que as opções aparecem na tela
-# (a função piscadela usa isso pra saber quantas linhas subir)
+ # esses OPCOES E ORDEM é pra piscadela(), achar qual opção vai piscar basicamente
 ORDEM = [1, 2, 3, 4, 5, 0]
 
 produtos = carregar_produtos()
@@ -30,7 +28,7 @@ while opcao != 0:
         opcao = int(input('Digite sua opção: '))
     except ValueError:
         print()
-        piscadela_erro('Digite só o número da opção (ex: 1).')
+        piscadela_erro('Digite apenas o número da opção escolhida (ex: 1).')
         print()
         continue
 

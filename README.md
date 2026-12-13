@@ -29,4 +29,6 @@ primeira vez. Se quiser começar do zero, é só apagar esse arquivo.
 
 ## Integrantes
 
-- (preencher com os nomes do grupo)
+- Ângelo
+- Cuan
+- João
